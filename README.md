@@ -54,6 +54,7 @@ $ bci-mcp stream --device synthetic://
 - [Security](#security)
 - [FAQ](#faq)
 - [Docs and accuracy](#docs-and-accuracy)
+- [Where it's listed](#where-its-listed)
 - [Contributors](#contributors)
 - [Contributing](#contributing)
 
@@ -394,6 +395,18 @@ Questions about the code: [DeepWiki](https://deepwiki.com/enkhbold470/bci-mcp). 
 **On accuracy:** these metrics are band-power ratios for demos and neurofeedback. Not clinical. Not diagnosis. Each formula is in the source if you want to check the math. The pipeline uses Welch PSD over ~2s windows, so it averages transients out by design — it can't detect ERPs, spindles, or short bursts, and it won't match a qEEG or clinical neurofeedback rig. The tool states these limits at every surface: the `get_pipeline_limitations` MCP tool, an inline `disclaimer` on every reading, a CLI caveat line, and a dashboard banner (`GET /api/info`).
 
 **Disclaimer:** research and personal use only. Not a medical device.
+
+## Where it's listed
+
+Published as `io.github.enkhbold470/bci-mcp` on the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.enkhbold470/bci-mcp), and as `bci-mcp` on [PyPI](https://pypi.org/project/bci-mcp/) and [npm](https://www.npmjs.com/package/bci-mcp). Other sites picked it up from there:
+
+- **MCP directories:** [AgentAtlas](https://agentatlas.dev/servers/io-github-enkhbold470-bci-mcp/) · [AgentSidekick](https://www.agentsidekick.dev/products/enkhbold470-bci-mcp/) · [AI-Powered](https://ai-powered.com/mcp/bci-mcp) · [AIBase](https://mcp.aibase.com/server/1916341240737800193) · [AllthingsPM](https://www.allthingspm.app/resources/mcp-servers/enkhbold470-bci-mcp) · [AY Claude](https://www.ayclaude.com/mcps/bci-mcp) · [findmcp](https://findmcp.dev/servers/io-github-enkhbold470-bci-mcp) · [Glama](https://glama.ai/mcp/servers/enkhbold470/bci-mcp) · [L'Agora](https://lagora.dev/en/entry/io.github.enkhbold470/bci-mcp) · [LangDB](https://langdb.ai/app/mcp-servers/bci-mcp-server-324d1507-3958-43a5-aa49-6aff0ac7c0cf/) · [LobeHub](https://lobehub.com/mcp/enkhbold470-bci-mcp) · [MCP Hub](https://mcpdir.dev/servers/bci-mcp-brain-computer-interface) · [MCP Market](https://mcpmarket.com/server/bci) · [MCP Marketplace](https://mcp-marketplace.io/server/io-github-enkhbold470-bci-mcp) · [MCP Server List](https://mcpserverlist.net/servers/enkhbold470-bci-mcp-brain-computer-interface) · [mcpservers.com](https://mcpservers.com/servers/enkhbold470-bci-mcp-brain-computer-interface) · [mcpservers.org](https://mcpservers.org/servers/enkhbold470/bci-mcp) · [MCPVault](https://mcpvault.io/servers/bci-mcp) · [Periscale](https://periscale.ai/mcp/enkhbold470-bci-mcp) · [pickmcp](https://pickmcp.com/servers/enkhbold470/bci-mcp) · [Protodex](https://protodex.io/servers/enkhbold470-bci-mcp.html) · [PulseMCP](https://www.pulsemcp.com/servers/enkhbold470-bci) · [skills-hub.ai](https://skills-hub.ai/mcp-servers/io-github-enkhbold470-bci-mcp) · [SyncDev](https://www.syncdev.com/mcp-servers/bci) · [TypingMind](https://www.typingmind.com/mcp/bci-mcp) · [UBOS](https://ubos.tech/mcp/bci-mcp-server/overview/)
+- **Registries and catalogs:** [Open Medical Registry](https://openmedical.sh/registry/protocols/bci-mcp/) · [PolicyLayer](https://policylayer.com/policies/enkhbold470-bci-mcp) · [Rokha Registry](https://rokha.ai/registry/mcp_official/io.github.enkhbold470/bci-mcp) · [ToolSDK MCP Registry](https://github.com/toolsdk-ai/toolsdk-mcp-registry/blob/main/packages/other-tools-and-integrations/bci-mcp--brain-computer-interface.json)
+- **Package mirrors:** [npm.io](https://npm.io/package/bci-mcp) · [piwheels](https://www.piwheels.org/project/bci-mcp/) (Raspberry Pi builds)
+- **Written about in:** ["10 MCP servers that do things I didn't know MCP could do"](https://python.plainenglish.io/10-mcp-servers-that-do-things-i-didnt-know-mcp-could-do-3b475e6b957c) (Python in Plain English)
+- **Tracked by:** [DeepWiki](https://deepwiki.com/enkhbold470/bci-mcp) · [RelatedRepos](https://relatedrepos.com/gh/enkhbold470/bci-mcp) · [Trendshift](https://trendshift.io/repositories/65926)
+
+Seen it somewhere else? Open a PR and add it here.
 
 ## Contributors
 
