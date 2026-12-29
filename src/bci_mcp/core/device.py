@@ -45,6 +45,11 @@ class Device(ABC):
     @abstractmethod
     def disconnect(self) -> None: ...
 
+    @property
+    def ended(self) -> bool:
+        """True once a finite device has emitted all of its samples."""
+        return False
+
     def __enter__(self) -> Device:
         self.connect()
         self.start()

@@ -20,7 +20,13 @@ class Stream:
         self._consumers: list[Callable[[Chunk], None]] = []
         self._thread: threading.Thread | None = None
         self._running = False
+        self._ended = False
         self._lock = threading.Lock()
+
+    @property
+    def ended(self) -> bool:
+        """True once the underlying device has finished and all chunks are buffered."""
+        return self._ended
 
     def add_consumer(self, callback: Callable[[Chunk], None]) -> None:
         self._consumers.append(callback)
@@ -34,6 +40,7 @@ class Stream:
             return
         self.device.connect()
         self.device.start()
+        self._ended = False
         self._running = True
         self._thread = threading.Thread(target=self._run, daemon=True)
         self._thread.start()
@@ -51,6 +58,10 @@ class Stream:
                         cb(chunk)
                     except Exception:
                         logging.getLogger(__name__).exception("Consumer callback raised")
+            if getattr(self.device, "ended", False):
+                self._ended = True
+                self._running = False
+                break
             time.sleep(period)
 
     def latest(self, n: int) -> np.ndarray:

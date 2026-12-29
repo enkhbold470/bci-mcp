@@ -52,6 +52,11 @@ class PlaybackDevice(Device):
     def disconnect(self) -> None:
         pass
 
+    @property
+    def ended(self) -> bool:
+        """True when non-looping playback has reached the end of the recording."""
+        return not self.loop and self._pos >= self._rec.data.shape[1]
+
 
 def _factory(parsed, params):  # noqa: ANN001
     path = (parsed.netloc + parsed.path) or params.get("path", "")

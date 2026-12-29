@@ -31,6 +31,11 @@ class Pipeline:
     def stop(self) -> None:
         self.stream.stop()
 
+    @property
+    def ended(self) -> bool:
+        """True once the underlying stream has finished (e.g. non-looping playback)."""
+        return self.stream.ended
+
     def _raw_metrics_now(self):
         fs = self.device.info.sample_rate
         data = self.stream.latest(self.window)
