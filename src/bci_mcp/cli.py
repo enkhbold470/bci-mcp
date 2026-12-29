@@ -62,15 +62,19 @@ def stream(
             state = None
             for _ in range(50):
                 time.sleep(0.1)
+                ended = pipeline.ended
                 state = pipeline.current_state()
-                if state is not None:
+                if state is not None or ended:
                     break
             console.print(_render(state))
             return
         with Live(_render(None), console=console, refresh_per_second=4) as live:
             while True:
                 time.sleep(0.25)
+                ended = pipeline.ended
                 live.update(_render(pipeline.current_state()))
+                if ended:
+                    break
     except KeyboardInterrupt:
         pass
     finally:
@@ -112,7 +116,13 @@ def record(device: str = typer.Option("synthetic://"), seconds: float = 10.0,
 
 
 @app.command()
-def play(path: str, once: bool = typer.Option(False)) -> None:
+def play(
+    path: str,
+    once: bool = typer.Option(False, help="Print one snapshot and exit."),
+    loop: bool = typer.Option(
+        False, "--loop/--no-loop", help="Loop the recording indefinitely."
+    ),
+) -> None:
     """Replay a recording through the live brain-meter."""
     from pathlib import Path as _Path
 
@@ -120,7 +130,8 @@ def play(path: str, once: bool = typer.Option(False)) -> None:
     if not resolved.is_file():
         console.print(f"[red]File not found:[/red] {path}")
         raise typer.Exit(1)
-    stream(device=f"playback://{resolved}?loop=true", once=once)
+    loop_flag = "true" if loop else "false"
+    stream(device=f"playback://{resolved}?loop={loop_flag}", once=once)
 
 
 @app.command()

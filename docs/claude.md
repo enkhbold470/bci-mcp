@@ -75,7 +75,7 @@ bci-mcp devices                      # list URI schemes + discovered hardware
 bci-mcp stream --device synthetic:// # live terminal brain-meter
 bci-mcp stream --device synthetic:// --once   # single snapshot (CI smoke path)
 bci-mcp record --device synthetic:// --seconds 10 --out session.npz   # --fmt npz|csv|edf
-bci-mcp play session.npz             # internally streams playback://<abs-path>?loop=true
+bci-mcp play session.npz             # internally streams playback://<abs-path>?loop=false (--loop for true)
 bci-mcp neurofeedback --device synthetic:// --metric focus --target 0.7 --seconds 30
 bci-mcp dashboard --device synthetic://   # warns when --host is non-loopback (no auth)
 bci-mcp serve                        # MCP server (stdio by default)
