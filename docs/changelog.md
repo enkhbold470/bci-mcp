@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+### Signal-processing accuracy
+- **Band-power integration fix (contributed by @chenyangsu, #25).** Each band used
+  to lose its top frequency sub-interval, which under-reported power and biased the
+  ratios between bands. Bands are now integrated over their full closed interval.
+- **Metric values shift.** Band powers and every metric change for the same signal,
+  so readings are not directly comparable with 0.2.0 or earlier. Recalibrate, and
+  review any fixed thresholds or neurofeedback targets.
+
 ## 0.2.0 (2026-10-21)
 ### Dashboard and onboarding (contributed by @agteo)
 - A first-steps tutorial, a synthetic signal explorer and a brain-wave glossary in the dashboard, with plainer labels for the focus and concentration ratios.

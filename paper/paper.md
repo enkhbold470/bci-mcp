@@ -79,7 +79,7 @@ On synthetic signals with a known alpha/beta trade-off, all six metrics are mono
 in the generator parameter (Spearman $|\rho| = 0.996$). (2) On the eyes-open and
 eyes-closed baselines of 109 subjects in the PhysioNet EEG Motor Movement/Imagery
 Dataset [@eegmmidb; @schalk2004; @goldberger2000], the uncalibrated `calm` metric on O1/Oz/O2
-rises with eyes closed in 105 of 109 subjects (Wilcoxon $p = 3\times10^{-19}$),
+rises with eyes closed in 105 of 109 subjects (Wilcoxon $p = 2\times10^{-19}$),
 recovering the Berger effect [@berger1929; @barry2007]. (3) Injected flatline,
 railing, EMG-like and blink artifacts are flagged above fixed amplitude thresholds.
 However, the amplitude-only blink detector also fires on 40% of the eyes-closed
