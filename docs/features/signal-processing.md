@@ -28,7 +28,7 @@ clean = notch(filtered, fs=256.0, freq=60.0, q=30.0)
 
 Band powers are computed via **Welch PSD** (`scipy.signal.welch`) and integrated with the trapezoid rule. Result is mean absolute power across channels, in µV². By Parseval's theorem this integrated-PSD band power equals the variance (RMS²) of the band-filtered signal up to scaling, so "PSD vs RMS" is a unit convention, not a correctness choice.
 
-`band_powers` targets ~1 s Welch segments with 50 % overlap so a longer analysis window is averaged over several segments (lower-variance PSD) rather than a single noisy periodogram, and it falls back to rectangular integration for any band that captures only one frequency bin (a single-bin trapezoid would otherwise return 0).
+`band_powers` targets ~1 s Welch segments with 50 % overlap so a longer analysis window is averaged over several segments (lower-variance PSD) rather than a single noisy periodogram, and integrates the piecewise-linear PSD over each closed `[lo, hi]` interval (interpolating band edges if they fall between FFT bins) so contiguous bands partition the spectrum without gaps or single-bin zeros.
 
 EEG band edges are not universally fixed; `theta`/`alpha`/`beta` use textbook values and `delta` (1–4 Hz) / `gamma` (30–45 Hz) are common variants. The 45 Hz gamma ceiling keeps it below 50/60 Hz mains noise on consumer hardware.
 

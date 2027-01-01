@@ -10,10 +10,15 @@ Two practical details handled here:
 * **Welch averaging.** ``nperseg`` targets ~1 s segments with 50% overlap, so a
   longer analysis window is averaged over several segments (lower-variance PSD)
   instead of returning a single noisy periodogram.
-* **Narrow-band guard.** ``trapezoid`` over a single frequency bin returns 0. At
-  coarse resolution a narrow band (e.g. gamma at a low sample rate) can capture
-  just one bin, which would silently zero that band's power; we fall back to
-  rectangular integration in that case.
+* **Exact band boundaries.** Integrating a half-open bin mask ``[lo, hi)`` with
+  ``trapezoid`` drops the top sub-interval of every band (e.g. 1 Hz per band at
+  1 Hz resolution) and loses power near band edges. We integrate the
+  piecewise-linear PSD over each closed interval ``[lo, hi]`` (clamped to
+  ``[freqs[0], freqs[-1]]``), linearly interpolating endpoints that fall
+  between FFT bins. When edges lie on the frequency grid this matches
+  closed-interval ``trapezoid`` (sharing interior boundary bins with half
+  weight on each side), and on coarser or non-integer grids it avoids both
+  inter-band gaps and single-bin zeros.
 """
 from __future__ import annotations
 
@@ -44,19 +49,19 @@ def band_powers(data: np.ndarray, fs: float, nperseg: int | None = None) -> dict
         nperseg = int(min(n, max(fs, 1.0)))
     nperseg = max(1, min(int(nperseg), n))
     freqs, psd = welch(data, fs=fs, nperseg=nperseg, noverlap=nperseg // 2)
-    psd = np.atleast_2d(psd)
-    df = float(freqs[1] - freqs[0]) if len(freqs) > 1 else 1.0
+    mean_psd = np.mean(np.atleast_2d(psd), axis=0, dtype=np.float64)
+    f_min, f_max = float(freqs[0]), float(freqs[-1])
     out: dict[str, float] = {}
     for band, (lo, hi) in BANDS.items():
-        mask = (freqs >= lo) & (freqs < hi)
-        nbins = int(np.count_nonzero(mask))
-        if nbins == 0:
+        a = max(lo, f_min)
+        b = min(hi, f_max)
+        if b <= a:
             out[band] = 0.0
-        elif nbins == 1:
-            # trapezoid over a single sample is 0 — use rectangular integration.
-            out[band] = float(np.mean(psd[:, mask].sum(axis=-1)) * df)
-        else:
-            out[band] = float(np.mean(trapezoid(psd[:, mask], freqs[mask], axis=-1)))
+            continue
+        interior = (freqs > a) & (freqs < b)
+        f_pts = np.concatenate(([a], freqs[interior], [b]))
+        p_pts = np.interp(f_pts, freqs, mean_psd)
+        out[band] = float(trapezoid(p_pts, f_pts))
     return out
 
 
